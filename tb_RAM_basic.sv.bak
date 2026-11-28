@@ -1,0 +1,61 @@
+// --------------------------------------------------------------------
+// Universitat Politecnica de Valencia
+// Escuela Tecnica Superior de Ingenieros de Telecomunicacion
+// --------------------------------------------------------------------
+// Integracion de Sistemas Digitales
+// Curso 2026 - 2027
+// --------------------------------------------------------------------
+// Nombre del archivo: tb_ROM_basic.sv
+//
+// Descripcion: En este código SystemVerilog se comprueba mediante testbench
+//					 la memoria ROM
+//
+//
+// --------------------------------------------------------------------
+// Versión: V1.0 | Fecha Modificación: 18/11/2026
+//
+// Autores: Grupo A1-EQUIPO 2
+// --------------------------------------------------------------------
+
+`timescale 1ns/100ps
+
+module tb_ROM_basic();
+		parameter ancho = 32;
+		parameter profundidad = 1024;
+	
+		logic [ancho-1:0] direccion;
+		logic [ancho-1:0] instruccion;
+ 
+		ROM #(.ancho(ancho), .profundidad(profundidad)) rom
+		( 
+			.direccion(direccion) ,
+			.instruccion(instruccion)
+		);
+
+		
+		/*
+		task prueba;
+			input logic [ancho-1:0] dir;
+			begin
+				direccion = dir;
+
+			end
+		endtask
+		*/
+		
+		//Este tb unicamente almacenaba la instrucción de la dirección que indicaba
+		/*
+		initial begin
+			prueba(32'd0);
+			#10;
+			prueba(32'd1);
+			#10;
+			prueba(32'h0000000A);
+			$stop;
+		end
+		*/
+		
+		$stop;
+	end
+		
+endmodule

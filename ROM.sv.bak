@@ -1,0 +1,19 @@
+// --------------------------------------------------------------------
+// Universitat Politecnica de Valencia
+// Escuela Tecnica Superior de Ingenieros de Telecomunicacion
+// --------------------------------------------------------------------
+// Integracion de Sistemas Digitales
+// Curso 2026 - 2027
+// --------------------------------------------------------------------
+// Nombre del archivo: ROM.sv
+//
+// Descripcion: En este código SystemVerilog se va a programar una memoria
+//  				 ROM, para ello vamos a usar registros, además nos especifican
+//					 que usemos las funciones $readmemh o $readmemb
+//
+// --------------------------------------------------------------------
+// Versión: V1.0 | Fecha Modificación: 11/11/2026
+//
+// Autores: Grupo A1-EQUIPO 2
+// --------------------------------------------------------------------
+

@@ -1,0 +1,85 @@
+m255
+K4
+z2
+Z0 !s12c _opt
+Z1 !s99 nomlopt
+R0
+R1
+R0
+R1
+R0
+R1
+!s11f vlog 2025.1_2 2025.04, Apr  7 2025
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z2 dC:/Users/Propietario/Documents/TELECO/3o_Carrera/ISDIG/TAREA2/SystemVerilog
+T_opt
+!s110 1795604368
+VZh37[e^czO`A:gbO>Z_^a3
+04 12 4 work tb_RAM_basic fast 0
+=1-e8c82926e54e-6b06bf90-64-3dc8
+R1
+!s12f OEM100
+!s12b OEM100
+!s124 OEM100
+!s135 nogc
+o-quiet -auto_acc_if_foreign -work work +acc
+tCvgOpt 0 defaultOptions 1107178788
+n@_opt
+OL;O;2025.1_2;82
+vRAM
+2RAM.sv
+Z3 DXx6 sv_std 3 std 0 22 @5XbY]_OacJl=`ToSm<M^0
+Z4 !s110 1795604367
+!i10b 1
+!s100 abLY3@z87C>EbEO0Vn7WH3
+IYGoW06V?_hCM:cfA?CM9P2
+S1
+R2
+w1795603638
+8RAM.sv
+FRAM.sv
+!i122 10
+L0 22 33
+Z5 VDg1SIo80bB@j0V0VzS_@n1
+Z6 OL;L;2025.1_2;82
+r1
+!s85 0
+31
+Z7 !s108 1795604367.000000
+!s107 RAM.sv|
+!s90 -reportprogress|300|-sv|RAM.sv|
+!i113 0
+Z8 o-sv -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+Z9 tCvgOpt 0 defaultOptions 1085220168
+n@r@a@m
+vtb_RAM_basic
+2tb_RAM_basic.sv
+R3
+R4
+!i10b 1
+!s100 DkX7Yija;<[?RMe^M@QWi0
+IB85_jC`aPl@7AEc2dTc;X1
+S1
+R2
+w1795604348
+8tb_RAM_basic.sv
+Ftb_RAM_basic.sv
+!i122 11
+L0 20 65
+R5
+R6
+r1
+!s85 0
+31
+R7
+!s107 tb_RAM_basic.sv|
+!s90 -reportprogress|300|-sv|tb_RAM_basic.sv|
+!i113 0
+R8
+R9
+ntb_@r@a@m_basic

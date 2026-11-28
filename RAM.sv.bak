@@ -1,0 +1,38 @@
+// --------------------------------------------------------------------
+// Universitat Politecnica de Valencia
+// Escuela Tecnica Superior de Ingenieros de Telecomunicacion
+// --------------------------------------------------------------------
+// Integracion de Sistemas Digitales
+// Curso 2026 - 2027
+// --------------------------------------------------------------------
+// Nombre del archivo: RAM.sv
+//
+// Descripcion: En este código SystemVerilog se va a programar una memoria
+//  				 RAM, para ello vamos a usar registros, además nos especifican
+//					 que usemos las funciones $readmemh o $readmemb
+//
+// Para realizar este código nos hemos basado en la web proporcionada:
+// https://www.asic-world.com/verilog/memory_fsm1.html
+// --------------------------------------------------------------------
+// Versión: V1.0 | Fecha Modificación: 11/11/2026
+//
+// Autores: Grupo A1-EQUIPO 2
+// --------------------------------------------------------------------
+
+module RAM (direccion, instruccion);
+
+	input logic [31:0] direccion;
+	output logic [31:0] instruccion;
+
+	logic [31:0] memory[0:1023]; //Ancho [31:0] de 32 bits, Profundidad de tamaño [0:1023]: 1024 posiciones
+	//Básicamente tenemos 1024 direcciones/posiciones de 32 bits cada una.
+	
+	initial begin
+		$readmemh("memory.list", memory); //El memory.list es el archivo con nuestro programa en ensamblador en hexadecimal
+		//Usamos $readmemh porque queremos leer hexadecimal, $readmemb sólo lee en binario
+	end
+	
+	//Como especifica el enunciado: LA MEMORIA ROM DEBERÁ IMPLEMENTAR LECTURAS ASÍNCRONAS
+	assign instruccion = memory[direccion]; //Para hacer lectura asíncrona
+	
+endmodule

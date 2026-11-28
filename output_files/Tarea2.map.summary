@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Wed Nov 18 12:00:32 2026
+Quartus Prime Version : 17.1.0 Build 590 10/25/2017 SJ Lite Edition
+Revision Name : Tarea2
+Top-level Entity Name : RAM
+Family : Cyclone IV E
+Total logic elements : 55,682
+    Total combinational functions : 23,151
+    Dedicated logic registers : 32,768
+Total registers : 32768
+Total pins : 98
+Total virtual pins : 0
+Total memory bits : 0
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0
