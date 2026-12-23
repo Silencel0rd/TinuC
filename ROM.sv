@@ -23,6 +23,10 @@ module ROM (direccion, instruccion);
 	
 	parameter ancho = 32;
 	parameter profundidad = 1024;
+	localparam ADDR_WIDTH = $clog2(profundidad);
+	parameter FICHERO = "programa.list";
+	parameter FICHERO1 = "programa(1).list";
+	parameter FICHERO2 = "programa(2).list";
 	
 	input logic [ancho-1:0] direccion;
 	output logic [ancho-1:0] instruccion;
@@ -31,11 +35,11 @@ module ROM (direccion, instruccion);
 	//Básicamente tenemos 1024 direcciones/posiciones de 32 bits cada una.
 	
 	initial begin
-		$readmemh("memory.list", memory); //El memory.list es el archivo con nuestro programa en ensamblador en hexadecimal
+		$readmemh(FICHERO, memory); //El memory.list es el archivo con nuestro programa en ensamblador en hexadecimal
 		//Usamos $readmemh porque queremos leer hexadecimal, $readmemb sólo lee en binario
 	end
 	
 	//Como especifica el enunciado: LA MEMORIA ROM DEBERÁ IMPLEMENTAR LECTURAS ASÍNCRONAS
-	assign instruccion = memory[direccion]; //Para hacer lectura asíncrona
+	assign instruccion = memory[direccion[ADDR_WIDTH+1:2]]; //Para hacer lectura asíncrona
 	
 endmodule

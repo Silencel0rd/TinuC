@@ -12,7 +12,7 @@
 //
 //
 // --------------------------------------------------------------------
-// Versión: V1.0 | Fecha Modificación: 18/11/2026
+// Versión: V1.0 | Fecha Modificación: 12/12/2026
 //
 // Autores: Grupo A1-EQUIPO 2
 // --------------------------------------------------------------------
@@ -58,7 +58,7 @@ module tb_ROM_basic();
 		initial begin
 		// Recorre todas las posiciones desde 0 hasta el límite de la memoria
 		for (int i = 0; i < profundidad; i++) begin //Se avanza 1 posición por iteración, como mucho llegaremos a tantas direcciones como el valor de profundidad
-			direccion = i; //Se está trabajando con la dirección i 
+			direccion = i*4; //Se está trabajando con la dirección i 
 			#1; // Pequeño retardo de 1 para que la lectura combinacional se estabilice
 
 			// Si la instrucción es X (indefinida), significa que se acabaron los datos(instrucciones) del .list

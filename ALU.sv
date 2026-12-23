@@ -1,10 +1,30 @@
-module ALU (
-    input  logic [31:0] A,
-    input  logic [31:0] B,
-    input  logic [4:0]  ALUControl,
-    output logic [31:0] result,
-    output logic        Zero
-);
+// --------------------------------------------------------------------
+// Universitat Politecnica de Valencia
+// Escuela Tecnica Superior de Ingenieros de Telecomunicacion
+// --------------------------------------------------------------------
+// Integracion de Sistemas Digitales
+// Curso 2026 - 2027
+// --------------------------------------------------------------------
+// Nombre del archivo: ALU.sv
+//
+// Descripcion: En este código SystemVerilog se va a programar la Unidad
+//					 Aritmeticológica
+//
+// --------------------------------------------------------------------
+// Versión: V2.0 | Fecha Modificación: 12/12/2026
+//
+// Autores: Grupo A1-EQUIPO 2
+// --------------------------------------------------------------------
+
+
+module ALU (A, B, ALUControl, ALUresult, Zero);
+
+    input  logic [31:0] A;
+    input  logic [31:0] B;
+    input  logic [4:0]  ALUControl;
+    output logic [31:0] ALUresult;
+    output logic        Zero;
+
 
     // Códigos internos que deberá usar la unidad de control.
 	localparam logic [4:0] OP_ADD  = 5'd0;  // ADD, ADDI, LW, SW, LUI, AUIPC, JAL
@@ -20,20 +40,21 @@ module ALU (
    localparam logic [4:0] OP_JALR = 5'd10; // JALR (destino del salto)
     always_comb begin
         case (ALUControl)
-            OP_ADD:  result= A+B;
-            OP_SUB:  result= A-B;
-            OP_AND:  result= A & B;
-            OP_OR:   result = A|B;
-            OP_XOR:  result = A^B;
-            OP_SLT:  result =($signed(A) < $signed(B)) ? 32'd1 : 32'd0;
-            OP_SLTU: result =(A < B) ? 32'd1 : 32'd0;
-            OP_SLL:  result = A << B[4:0];
-            OP_SRL:  result = A >> B[4:0];
-            OP_SRA:  result = $signed(A) >>> B[4:0];
-            default: result = 32'd0;
+            OP_ADD:  ALUresult= A+B;
+            OP_SUB:  ALUresult= A-B;
+            OP_AND:  ALUresult= A & B;
+            OP_OR:   ALUresult = A|B;
+            OP_XOR:  ALUresult = A^B;
+            OP_SLT:  ALUresult =($signed(A) < $signed(B)) ? 32'd1 : 32'd0;
+            OP_SLTU: ALUresult =(A < B) ? 32'd1 : 32'd0;
+            OP_SLL:  ALUresult = A << B[4:0];
+            OP_SRL:  ALUresult = A >> B[4:0];
+            OP_SRA:  ALUresult = $signed(A) >>> B[4:0];
+				OP_JALR: ALUresult = (A + B) & 32'hFFFFFFFE;
+            default: ALUresult = 32'd0;
         endcase
     end
 
-    assign Zero = (result == 32'd0);
+    assign Zero = (ALUresult == 32'd0);
 
 endmodule
